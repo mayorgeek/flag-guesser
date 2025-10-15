@@ -1,0 +1,35 @@
+{
+  "name": "flag-guesser-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive livestream chat game - Guess the Country by its flag",
+  "type": "module",
+  "homepage": ".",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": {
+    "url": ""
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "serve -l 5173 .",
+    "start": "serve -s -l ${PORT:-8080} .",
+    "preview": "serve -s -l 5173 .",
+    "build": "echo 'Static app: no build step'",
+    "clean": "rm -rf node_modules"
+  },
+  "keywords": [
+    "solana",
+    "wallet",
+    "spl-token",
+    "game",
+    "flags"
+  ],
+  "author": "",
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "14.2.3"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flag Guesser Live</title>
+    <link rel="preload" href="src/css/styles.css" as="style">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="icon" href="assets/flags/placeholder.svg">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo">🌍</div>
+            <div class="title-group">
+                <h1>Flag Guesser</h1>
+                <p class="subtitle">Livestream Chat Game</p>
+            </div>
+        </div>
+        <div class="wallet-controls">
+            <button id="btn-connect" class="btn primary">Connect Wallet</button>
+            <div id="wallet-info" class="wallet-info hidden">
+                <span id="wallet-username"></span>
+                <span class="divider">•</span>
+                <span id="wallet-balance"></span>
+                <button id="btn-disconnect" class="btn subtle">Disconnect</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="game-panel">
+            <div class="flag-stage">
+                <img id="flag-image" alt="Country flag" src="assets/flags/placeholder.svg" />
+            </div>
+            <div class="hud">
+                <div class="stat">Round: <span id="round-num">1</span></div>
+                <div class="stat">Score: <span id="score-num">0</span></div>
+                <div class="stat">Free plays left: <span id="free-plays">3</span></div>
+            </div>
+            <div class="controls">
+                <button id="btn-skip" class="btn">Skip</button>
+                <button id="btn-hint" class="btn">Buy Hint ($1)</button>
+                <button id="btn-new" class="btn">New Round</button>
+                <button id="btn-mute" class="btn subtle">🔊</button>
+                <a id="buy-token" class="btn primary" href="#" target="_blank" rel="noopener">Buy Token</a>
+            </div>
+            <div id="hint-area" class="hint-area hidden"></div>
+        </section>
+
+        <section class="chat-leaderboard">
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <h2>Chat</h2>
+                    <button id="btn-help" class="btn subtle">!help</button>
+                </div>
+                <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+                <form id="chat-form" class="chat-form" autocomplete="off">
+                    <input id="chat-input" type="text" placeholder="Type your answer or commands (e.g., !help)" maxlength="80" />
+                    <button class="btn primary" type="submit">Send</button>
+                </form>
+            </div>
+            <div class="leaderboard-panel">
+                <div class="leaderboard-header">
+                    <h2>Top 10</h2>
+                </div>
+                <ol id="leaderboard-list" class="leaderboard-list"></ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>PumpFun-ready • Solana</span>
+    </footer>
+
+    <!-- Solana web3.js (UMD) for injected wallets like Phantom -->
+    <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js" crossorigin="anonymous"></script>
+    <!-- SPL Token Program UMD (token operations) -->
+    <script src="https://unpkg.com/@solana/spl-token@0.4.6/lib/index.iife.min.js" crossorigin="anonymous"></script>
+    <!-- WalletConnect v2 -->
+    <script src="https://unpkg.com/@walletconnect/modal@2.6.0/dist/index.umd.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@walletconnect/wallet-adapter-base@0.9.23/dist/index.umd.js" crossorigin="anonymous"></script>
+    <!-- Audio -->
+    <audio id="bg-music" src="assets/sounds/bg.mp3" loop preload="auto"></audio>
+    <audio id="sfx-correct" src="assets/sounds/correct.mp3" preload="auto"></audio>
+    <audio id="sfx-wrong" src="assets/sounds/wrong.mp3" preload="auto"></audio>
+
+    <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
+
